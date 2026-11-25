@@ -126,6 +126,9 @@ in
                 "markdown.preview.fontSize" = 20;
                 "notebook.markup.fontFamily" = sansFont;
 
+                # "nl" comes from code-spell-checker-dutch.
+                "cSpell.language" = "en,nl";
+
                 # nix-ide ships no LSP; nixd over nil since it evaluates the
                 # flake, giving option completion for services.*/home-manager.*
                 "nix.enableLanguageServer" = true;
