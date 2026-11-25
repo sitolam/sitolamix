@@ -20,6 +20,30 @@ in
       {
         home.packages = [ pkgs.sage ];
 
+        # Notebook cells become language `sage` instead of Python, so Pylance
+        # stops flagging Sage names (show, pi) and syntax ([1..9]).
+        programs.vscode.profiles.default = lib.mkIf config.apps.vscode.enable {
+          extensions = [ pkgs.vscode-marketplace.lov3.sagemath-enhanced ];
+
+          # That extension's LSP only serves .sage files, not notebook cells;
+          # completion there comes from the kernel, which Jupyter only asks for
+          # languages listed here. This replaces the default map, so keep python.
+          userSettings."jupyter.completionTriggerCharacters" = {
+            python = [
+              "."
+              "%"
+              "'"
+              "\""
+            ];
+            sage = [
+              "."
+              "%"
+              "'"
+              "\""
+            ];
+          };
+        };
+
         # Registers Sage as a Jupyter kernel so VS Code's notebook kernel
         # picker (ms-toolsai.jupyter, apps.vscode) can run .ipynb in Sage.
         xdg.dataFile = {
