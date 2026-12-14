@@ -585,6 +585,7 @@ in
         dankKDEConnect.enable = true; # duxlabs-dev/dux-plugins DankKDEConnect (bar widget; kdeconnect via kde-connect.nix)
         # keybind search under "\", reads live from `dms keybinds show niri`.
         dankLauncherKeys.enable = true; # duxlabs-dev/dux-plugins DankLauncherKeys
+        dankPomodoroTimer.enable = true; # duxlabs-dev/dux-plugins DankPomodoroTimer (bar widget, bar.nix)
         # unified cpu/ram/disk gauges, replacing the built-in memUsage + diskUsage widgets.
         systemMonitorPlus = {
           enable = true;

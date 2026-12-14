@@ -129,6 +129,10 @@
               overflowMode = "always";
             }
             {
+              id = "dankPomodoroTimer";
+              enabled = true;
+            } # plugins.nix
+            {
               id = "dankKDEConnect";
               enabled = true;
             } # Dux Labs' own DankKDEConnect
