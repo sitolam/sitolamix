@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./hardware.nix
@@ -112,6 +112,19 @@
 
   # How long a closed lid (battery only) stays suspended before hibernating.
   systemd.sleep.settings.Sleep.HibernateDelaySec = "15min";
+
+  # The PM patch above doesn't cover a controller whose firmware already hung
+  # (tx timeouts, then D2 entry timeouts): it still vetoes every suspend, so a
+  # closed lid retries all night awake. Unload the driver around each sleep so
+  # it can't. `post` runs even when the sleep failed. Drop once a hung
+  # controller no longer blocks suspend upstream.
+  environment.etc."systemd/system-sleep/btintel-pcie-unload".source =
+    pkgs.writeShellScript "btintel-pcie-unload" ''
+      case "$1" in
+        pre) ${pkgs.kmod}/bin/modprobe -r btintel_pcie || true ;;
+        post) ${pkgs.kmod}/bin/modprobe btintel_pcie || true ;;
+      esac
+    '';
 
   suites = {
     core.enable = true;
