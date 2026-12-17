@@ -15,9 +15,12 @@
             enable = true;
             # "colors" is DMS's matugen-rendered focus ring, border, shadow,
             # tab indicator and insert hint — why niri/appearance.nix sets none.
+            # "animations" is the Motion settings page; it overrides the
+            # defaults in niri/animations.nix.
             filesToInclude = [
               "outputs"
               "colors"
+              "animations"
             ];
           };
 
