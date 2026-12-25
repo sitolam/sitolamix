@@ -33,22 +33,9 @@
   # Xe3 display-engine bug (not misconfiguration): DSB commit stalls flood dmesg
   # with "DSB 0 poll error" and read as dropped frames. Retest after kernel
   # bumps with `journalctl -k -b | grep -c "DSB 0 poll error"`.
-  boot = {
-    kernelParams = [
-      "xe.enable_dsb=0"
-    ];
-
-    # A hung CNVi Bluetooth controller returns -EBUSY from its PM callbacks,
-    # vetoing every suspend/hibernate with the lid closed. Backport of the
-    # bluetooth-next fixes (20dfccf8d854 and three more); mainline since
-    # 7.4-rc1 (2926eb396711), not tagged for stable. Drop on kernel 7.4.
-    kernelPatches = [
-      {
-        name = "btintel-pcie-pm-fixes";
-        patch = ./btintel-pcie-pm-fixes.patch;
-      }
-    ];
-  };
+  boot.kernelParams = [
+    "xe.enable_dsb=0"
+  ];
 
   # 2880x1800 panel at scale 1.75 makes the shared 7px cursor default nearly
   # invisible — cursor size is logical, so it doesn't grow with output scale.
@@ -113,8 +100,9 @@
   # How long a closed lid (battery only) stays suspended before hibernating.
   systemd.sleep.settings.Sleep.HibernateDelaySec = "15min";
 
-  # The PM patch above doesn't cover a controller whose firmware already hung
-  # (tx timeouts, then D2 entry timeouts): it still vetoes every suspend, so a
+  # The btintel_pcie PM fixes (in the kernel since 7.3.8) don't cover a
+  # controller whose firmware already hung (tx timeouts, then D2 entry
+  # timeouts): it still vetoes every suspend, so a
   # closed lid retries all night awake. Unload the driver around each sleep so
   # it can't. `post` runs even when the sleep failed. Drop once a hung
   # controller no longer blocks suspend upstream.
