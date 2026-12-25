@@ -143,6 +143,8 @@ not a pair of binds.
 | `Print` | niri's own screenshot UI |
 | `Ctrl+Print` / `Alt+Print` | screenshot screen / window |
 | `Mod+Print` | region screenshot → clipboard |
+| `Mod+Shift+V` | stack the two newest clipboard images (older on top) → clipboard |
+| `Mod+Ctrl+V` | same, side by side (older on the left) → clipboard |
 
 The `Print` rows need an external keyboard. The omnibook's internal keyboard
 sends no Print keycode — the scissors key is a Windows "snip" key that emits

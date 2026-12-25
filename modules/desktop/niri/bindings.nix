@@ -1,4 +1,24 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # Mod+Shift+V / Mod+Ctrl+V: the two newest clipboard images, joined
+  # top-to-bottom / side by side.
+  stack-clipboard = pkgs.writeShellApplication {
+    name = "stack-clipboard";
+    # `dms` itself comes from the user profile on PATH
+    runtimeInputs = with pkgs; [
+      jq
+      imagemagick
+      wl-clipboard
+      libnotify
+    ];
+    text = builtins.readFile ./_lib/stack-clipboard.sh;
+  };
+in
 {
   config = lib.mkIf config.desktop.niri.enable {
     home.extraOptions =
@@ -146,6 +166,11 @@
               "clipboard"
               "toggle"
             ]);
+            "Mod+Shift+V" = spawn (lib.getExe stack-clipboard);
+            "Mod+Ctrl+V" = spawn [
+              (lib.getExe stack-clipboard)
+              "--side"
+            ];
             "Mod+Slash" = spawn (dms [
               "keybinds"
               "toggle"
